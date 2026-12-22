@@ -30,9 +30,9 @@ faire avant la publication**, qui doit le faire, et dans quel ordre. Les cases `
 - [ ] *Toutes les applications › Créer une application* : nom « Prisma Blast », langue par défaut **anglais
   (États-Unis)**, **Jeu**, **Gratuit**, accepter les déclarations. Nom du package (envoyé avec le premier AAB, définitif) :
   `io.github.vernieradrien.prismablast`.
-- [ ] *Fiche Play Store › Gérer les langues* : **français (France)** rempli le 22/12/2026 (textes, 7 captures promo, image de
-  présentation), enregistré en **brouillon** : à envoyer en examen après avoir répondu à la
-  déclaration « éléments créés par IA » (choix du propriétaire). Google montre la fiche française aux
+- [x] *Fiche Play Store › Gérer les langues* : **français (France)** rempli le 22/12/2026 (textes, 7 captures promo, image de
+  présentation), **envoyé en examen le 22/12/2026** ; déclaration
+  « éléments d'IA » : ne pas signaler (choix du propriétaire). Google montre la fiche française aux
   téléphones en français et la fiche anglaise à tous les autres (le jeu suit déjà la langue du téléphone).
 - [ ] **Test fermé obligatoire ?** Si ton compte est un compte **personnel créé après le 13 novembre 2023**, Google
   demande un test fermé avec **au moins 12 testeurs pendant 14 jours d'affilée** avant d'ouvrir la production. La
