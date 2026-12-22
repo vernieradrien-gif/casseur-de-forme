@@ -47,7 +47,8 @@ faire avant la publication**, qui doit le faire, et dans quel ordre. Les cases `
 - [x] AAB signé construit sur le PC : `JAVA_HOME` = JDK d'Android Studio, variables `UPLOAD_KEYSTORE_FILE`,
   `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, puis `npx cap sync android` et `gradlew bundleRelease` dans `android/`
   (sans ces variables, la clé de test est utilisée). Premier envoi : `versionCode` **100** ; chaque nouvel AAB doit avoir
-  un numéro plus grand (`VERSION_CODE`). Déjà envoyés : 100 (1.3.0), 101 (1.4.0), 102 (1.4.1), 103 (1.4.2), 104 (1.5.0), 105 (1.5.1, version de production).
+  un numéro plus grand (`VERSION_CODE`). Déjà envoyés :
+  100 (1.3.0), 101 (1.4.0), 102 (1.4.1), 105 (1.5.1, version de production) ; 103 et 104 construits mais jamais envoyés.
 - [ ] Facultatif : construire l'AAB sur GitHub Actions avec 4 secrets (`UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`,
   `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`) et un `versionCode` = 100 + numéro de construction.
 
@@ -68,7 +69,7 @@ faire avant la publication**, qui doit le faire, et dans quel ordre. Les cases `
   micro-entrepreneur, convention France–États-Unis).
 - [x] `app-ads.txt` publié à la racine de <https://vernieradrien-gif.github.io/app-ads.txt> (dépôt
   `vernieradrien-gif.github.io`, avec une page d'accueil « AV Apps »).
-- [ ] Play Console › *Fiche principale* › **Site Web** : `https://vernieradrien-gif.github.io`.
+- [x] Play Console › *Paramètres de la fiche Play Store* › **Site Web** : `https://vernieradrien-gif.github.io`.
 - [ ] **Une fois le jeu publié en production** (l'appli est en « diffusion d'annonces limitée » tant qu'elle n'est pas
   associée ; la recherche AdMob ne trouve pas une appli en test fermé) : AdMob › application › *Ajouter* (fiche Play), puis *Paramètres de l'application ›
   Valider l'application › Rechercher des mises à jour* (Google peut mettre 24 h à lire le fichier).
@@ -136,7 +137,8 @@ faire avant la publication**, qui doit le faire, et dans quel ordre. Les cases `
 ### 1.7 Mise en ligne
 - [ ] Envoyer l'AAB dans le **test fermé** (ou le test interne d'abord), inviter les testeurs (liste d'e-mails ou
   groupe Google), attendre 14 jours si ton compte est concerné (§ 1.1).
-- [ ] Corriger les retours, puis *Production* : déploiement progressif (par exemple 20 % puis 100 %).
+- [x] *Production* : version 105 (1.5.1) envoyée en examen le 22/12/2026, 178 pays. Publication gérée désactivée : mise en
+  ligne automatique dès la validation. (Le déploiement progressif n'existe que pour les mises à jour suivantes.)
 
 ## 2. À faire par Claude (dès que tu lui donnes les éléments)
 
