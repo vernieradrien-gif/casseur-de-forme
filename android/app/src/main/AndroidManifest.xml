@@ -47,14 +47,17 @@
             android:authorities="${applicationId}.playgamesinitprovider"
             tools:node="remove" />
 
-        <!-- AdMob : identifiant d'application de TEST fourni par Google (à remplacer avant publication). -->
+        <!-- AdMob : identifiant d'application du compte du propriétaire (aussi dans src/ads/admob.ts). -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-9572854706306858~2324874376" />
     </application>
 
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Ajoutée par une bibliothèque (WorkManager) mais inutile : le jeu n'a aucun service au premier plan.
+         La retirer évite la déclaration « services de premier plan » dans la Play Console. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
 </manifest>

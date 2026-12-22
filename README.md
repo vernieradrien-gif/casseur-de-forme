@@ -16,7 +16,26 @@ Jeu de tir néon en portrait : en haut, une grande forme géométrique lance des
 3. Si Play Protect affiche un avertissement (application de test non publiée) : *Plus de détails › Installer quand même*.
 4. Pour une mise à jour : réinstaller le nouvel APK par-dessus (même signature de test, la sauvegarde est conservée).
 
-## État : version 6 (1.3.0)
+## État : version 1.5.1 (production)
+
+- **AAB de production** : même jeu que la 1.5.0, signé avec la clé d'envoi, versionCode 105, vraies pubs
+  AdMob (vidéos récompensées uniquement). Il reste la configuration AdMob côté compte (docs/publication.md § 1.3).
+
+### Version 1.5.0
+
+- **Demande d'avis Google Play** dans le jeu, juste après une victoire contre un boss (dès le niveau 8, 3 fois au
+  plus, espacées de 45 jours ; Google décide seul de l'afficher).
+- **Kit de promotion** ([docs/promotion.md](docs/promotion.md)) : fiche en 6 langues, captures avec accroche
+  (`npm run store:promo`), vidéo de gameplay (`npm run store:video`), textes pour réseaux, Reddit et presse.
+
+### Version 1.4.2
+
+- **Ennemis et boss** : plus aucun ennemi ne passe sur la forme ni ne s'arrête dessus (retour du test fermé).
+- **Menu d'accueil fixe** : tout tient dans l'écran, sans glisser.
+- **AAB de production** : thème Android sans réglages obsolètes (Android 15+), permission de service au premier plan
+  retirée. Versions précédentes : 1.4.0 (sauvegarde Google Play Jeux), 1.4.1 (vrais identifiants AdMob).
+
+### Version 6 (1.3.0)
 
 - **Nouveau nom : Prisma Blast**, et nouvelle icône (un prisme néon brisé par le rayon du canon). L'identifiant Android, la
   sauvegarde, l'adresse du site et le lien de l'APK ne changent pas.
@@ -73,8 +92,8 @@ Jeu de tir néon en portrait : en haut, une grande forme géométrique lance des
 - **Explosion du canon** en plusieurs temps au ralenti, puis écran de défaite.
 - **Musique** composée et synthétisée en code (menu calme, jeu rythmé, boss intense, fondus) et **effets sonores** ; volumes réglables.
 - **Français et anglais**, **PWA** (jouable hors connexion), **politique de confidentialité** publiée.
-- **Android** (Capacitor) : portrait, plein écran, icône tracée en code, vibration, bouton retour, AdMob (identifiants de
-  **test**) avec consentement RGPD (UMP).
+- **Android** (Capacitor) : portrait, plein écran, icône tracée en code, vibration, bouton retour, AdMob (vrais
+  identifiants du compte du propriétaire) avec consentement RGPD (UMP).
 
 ## Commandes (pour développer)
 
@@ -94,6 +113,26 @@ Chaque push sur `main` publie le jeu sur GitHub Pages (`.github/workflows/deploy
 branche `ccr-*` construit l'APK et le publie dans la release `android-latest` (`.github/workflows/android.yml`).
 
 ## Décisions prises
+
+### Version 1.5.0
+- **Avis** : demandé après une victoire contre un boss (moment positif), jamais après une défaite ni en mode
+  `?autoplay`, jamais contre une récompense (interdit par Google). La demande est comptée même si Google n'affiche
+  rien (quota) : le jeu ne peut pas le savoir. La fenêtre met l'appli en pause comme un retour au bureau.
+- **Fiches étrangères** : le jeu reste en anglais et en français ; les fiches espagnole, portugaise, allemande et
+  italienne le précisent. Leurs captures sont les captures anglaises avec une accroche traduite.
+- **Vidéo** : enregistrée par Playwright dans une seule partie (sauts de niveau par victoire contre le boss, vagues
+  écourtées), sans son ; WebM accepté par YouTube et TikTok.
+- **API de test** : `window.__game` expose aussi `selectCannon` et `refreshMaxHp` (utilisés par la vidéo).
+
+### Version 1.4.2
+- **Chevauchement** : les ennemis gardent une marge (`boss.enemyClearance`) autour de la forme, bouclier, anneaux et
+  canons du super boss compris. Ceux qui apparaîtraient dessus sortent de son bord inférieur, ceux qui la frôlent la
+  contournent, ceux qui s'arrêtent pour tirer s'arrêtent sous elle.
+- **Menu** : contenu calé en bas, espace du haut variable ; sous 600 px de haut (écran partagé), le menu redevient
+  déroulant plutôt que coupé.
+- **Orientation** : le portrait reste imposé. Sur tablette et pliable, Android 16 l'ignore ; le jeu s'affiche alors
+  en colonne centrée, comme sur ordinateur. L'avertissement « grands écrans » de la Play Console est donc accepté.
+- **Permission `WAKE_LOCK`** : gardée (utilisée par les bibliothèques Google) ; seule `FOREGROUND_SERVICE` est retirée.
 
 ### Version 6
 - **Nom** : « Prisma Blast », court, compréhensible en français et en anglais, lié au canon légendaire Prisme et aux

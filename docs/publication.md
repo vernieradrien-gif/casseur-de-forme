@@ -11,7 +11,10 @@ faire avant la publication**, qui doit le faire, et dans quel ordre. Les cases `
 - [x] `versionCode` qui augmente à chaque construction (numéro de construction GitHub Actions).
 - [x] Publicités : **uniquement des vidéos récompensées que le joueur demande** (aucune pub automatique),
   consentement RGPD Google UMP demandé **avant** de démarrer le SDK publicitaire, bouton « Consentement publicités »
-  dans les paramètres là où la loi l'exige, contenu limité à « PG ». Identifiants AdMob **de test** pour l'instant.
+  dans les paramètres là où la loi l'exige, contenu limité à « PG ». Vrais identifiants AdMob en place (version 1.4.1).
+- [x] AAB 1.5.0 (`versionCode` 104) : demande d'avis Google Play après une victoire contre un boss.
+- [x] AAB de production 1.4.2 (`versionCode` 103) : thème sans réglages obsolètes d'Android 15, permission
+  `FOREGROUND_SERVICE` retirée (pas de déclaration de service au premier plan à remplir).
 - [x] Politique de confidentialité en français et en anglais :
   <https://vernieradrien-gif.github.io/casseur-de-forme/privacy.html>
 - [x] Sauvegarde Google (Google Play Jeux) : code prêt (synchronisation automatique, seul moyen de transférer sa
@@ -27,7 +30,9 @@ faire avant la publication**, qui doit le faire, et dans quel ordre. Les cases `
 - [ ] *Toutes les applications › Créer une application* : nom « Prisma Blast », langue par défaut **anglais
   (États-Unis)**, **Jeu**, **Gratuit**, accepter les déclarations. Nom du package (envoyé avec le premier AAB, définitif) :
   `io.github.vernieradrien.prismablast`.
-- [ ] *Fiche Play Store › Gérer les traductions* : ajouter **français (France)**. Google montre la fiche française aux
+- [x] *Fiche Play Store › Gérer les langues* : **français (France)** rempli le 22/12/2026 (textes, 7 captures promo, image de
+  présentation), **envoyé en examen le 22/12/2026** ; déclaration
+  « éléments d'IA » : ne pas signaler (choix du propriétaire). Google montre la fiche française aux
   téléphones en français et la fiche anglaise à tous les autres (le jeu suit déjà la langue du téléphone).
 - [ ] **Test fermé obligatoire ?** Si ton compte est un compte **personnel créé après le 13 novembre 2023**, Google
   demande un test fermé avec **au moins 12 testeurs pendant 14 jours d'affilée** avant d'ouvrir la production. La
@@ -44,23 +49,34 @@ faire avant la publication**, qui doit le faire, et dans quel ordre. Les cases `
 - [x] AAB signé construit sur le PC : `JAVA_HOME` = JDK d'Android Studio, variables `UPLOAD_KEYSTORE_FILE`,
   `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, puis `npx cap sync android` et `gradlew bundleRelease` dans `android/`
   (sans ces variables, la clé de test est utilisée). Premier envoi : `versionCode` **100** ; chaque nouvel AAB doit avoir
-  un numéro plus grand (`VERSION_CODE`).
+  un numéro plus grand (`VERSION_CODE`). Déjà envoyés :
+  100 (1.3.0), 101 (1.4.0), 102 (1.4.1), 105 (1.5.1, version de production) ; 103 et 104 construits mais jamais envoyés.
 - [ ] Facultatif : construire l'AAB sur GitHub Actions avec 4 secrets (`UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`,
   `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`) et un `versionCode` = 100 + numéro de construction.
 
 ### 1.3 AdMob (vraies publicités)
-- [ ] Dans AdMob : *Applications › Ajouter* (Android, pas encore publiée), puis **un seul bloc d'annonces « Avec
+- [x] Dans AdMob : *Applications › Ajouter* (Android, pas encore publiée), puis **un seul bloc d'annonces « Avec
   récompense »** (plus besoin d'interstitiel).
-- [ ] Donner à Claude l'**ID d'application** (`ca-app-pub-…~…`) et l'**ID du bloc récompensé** (`ca-app-pub-…/…`) :
-  ce ne sont pas des secrets. Claude les met dans le code et coupe le mode test.
-- [ ] *Confidentialité et messages* › **RGPD** : créer et publier le message de consentement (EEE, Royaume-Uni,
-  Suisse). **Sans ce message, aucune pub ne s'affichera en Europe.**
-- [ ] *Confidentialité et messages* › **Réglementations des États américains** : créer le message (recommandé).
-- [ ] Pendant les tests : déclarer ton téléphone comme **appareil de test** et ne jamais cliquer sur tes propres pubs.
-- [ ] Facultatif mais conseillé : `app-ads.txt` à la racine du site web indiqué sur la fiche Play (Claude peut le
-  publier sur GitHub Pages si tu crées un dépôt `vernieradrien-gif.github.io`).
+- [x] Donner à Claude l'**ID d'application** (`ca-app-pub-9572854706306858~2324874376`) et l'**ID du bloc récompensé**
+  (`ca-app-pub-9572854706306858/8544942996`) : ils sont dans `src/ads/admob.ts` et `AndroidManifest.xml`, mode test coupé.
+  Bloc créé sans case « autre plate-forme de médiation », vidéo + interactive, sans eCPM minimal ni limite de fréquence.
+- [x] *Confidentialité et messages* › **RGPD** : message « Prisma Blast - RGPD » publié le 25/11/2026 (EEE, Royaume-Uni,
+  Suisse ; anglais + fr, de, es, it, pt ; boutons Consentir / Ne pas consentir / Gérer les options dans tous les pays).
+- [x] *Confidentialité et messages* › **Réglementations des États américains** : message « Prisma Blast - Etats americains »
+  publié le 25/11/2026 (point d'entrée : bouton « Consentement publicités » des paramètres du jeu).
+- [x] **Avant d'installer cette version** : déclarer ton téléphone (Mi11, fait) comme **appareil de test** (AdMob › *Paramètres ›
+  Appareils de test* : identifiant publicitaire visible dans les paramètres Android › *Google › Annonces*). Sans ça, ne
+  jamais cliquer sur tes propres pubs (risque de suspension du compte).
+- [ ] Plus tard, avant le premier paiement (70 €) : *Paiements › Informations fiscales* (formulaire W-8BEN, particulier ou
+  micro-entrepreneur, convention France–États-Unis).
+- [x] `app-ads.txt` publié à la racine de <https://vernieradrien-gif.github.io/app-ads.txt> (dépôt
+  `vernieradrien-gif.github.io`, avec une page d'accueil « AV Apps »).
+- [x] Play Console › *Paramètres de la fiche Play Store* › **Site Web** : `https://vernieradrien-gif.github.io`.
+- [x] AdMob associé à la fiche Google Play et application validée le 22/12/2026 (recherche par **lien Play complet** : le nom du
+  paquet seul ne donnait rien). Examen AdMob en cours (2 à 3 jours en général), diffusion limitée jusque-là.
 
 ### 1.4 Fiche Google Play
+- [ ] Tout le kit (6 langues, captures avec accroche, vidéo, plan de lancement) : [promotion.md](promotion.md).
 - [ ] Textes : voir [fiche-google-play.md](fiche-google-play.md) (titre, description courte, description longue en
   français et en anglais, prêts à copier).
 - [ ] Catégorie **Jeux › Arcade**, adresse e-mail de contact, URL de la politique de confidentialité.
@@ -122,7 +138,7 @@ faire avant la publication**, qui doit le faire, et dans quel ordre. Les cases `
 ### 1.7 Mise en ligne
 - [ ] Envoyer l'AAB dans le **test fermé** (ou le test interne d'abord), inviter les testeurs (liste d'e-mails ou
   groupe Google), attendre 14 jours si ton compte est concerné (§ 1.1).
-- [ ] Corriger les retours, puis *Production* : déploiement progressif (par exemple 20 % puis 100 %).
+- [x] *Production* : version 105 (1.5.1) **en ligne depuis le 22/12/2026**, 178 pays. (Le déploiement progressif n'existe que pour les mises à jour suivantes.)
 
 ## 2. À faire par Claude (dès que tu lui donnes les éléments)
 
