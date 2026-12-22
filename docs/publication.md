@@ -31,7 +31,8 @@ faire avant la publication**, qui doit le faire, et dans quel ordre. Les cases `
   (États-Unis)**, **Jeu**, **Gratuit**, accepter les déclarations. Nom du package (envoyé avec le premier AAB, définitif) :
   `io.github.vernieradrien.prismablast`.
 - [ ] *Fiche Play Store › Gérer les langues* : **français (France)** rempli le 22/12/2026 (textes, 7 captures promo, image de
-  présentation), enregistré en **brouillon** : à envoyer en examen une fois le jeu en ligne. Google montre la fiche française aux
+  présentation), enregistré en **brouillon** : à envoyer en examen après avoir répondu à la
+  déclaration « éléments créés par IA » (choix du propriétaire). Google montre la fiche française aux
   téléphones en français et la fiche anglaise à tous les autres (le jeu suit déjà la langue du téléphone).
 - [ ] **Test fermé obligatoire ?** Si ton compte est un compte **personnel créé après le 13 novembre 2023**, Google
   demande un test fermé avec **au moins 12 testeurs pendant 14 jours d'affilée** avant d'ouvrir la production. La
@@ -71,9 +72,8 @@ faire avant la publication**, qui doit le faire, et dans quel ordre. Les cases `
 - [x] `app-ads.txt` publié à la racine de <https://vernieradrien-gif.github.io/app-ads.txt> (dépôt
   `vernieradrien-gif.github.io`, avec une page d'accueil « AV Apps »).
 - [x] Play Console › *Paramètres de la fiche Play Store* › **Site Web** : `https://vernieradrien-gif.github.io`.
-- [ ] **Une fois le jeu publié en production** (l'appli est en « diffusion d'annonces limitée » tant qu'elle n'est pas
-  associée ; la recherche AdMob ne trouve pas une appli en test fermé) : AdMob › application › *Ajouter* (fiche Play), puis *Paramètres de l'application ›
-  Valider l'application › Rechercher des mises à jour* (Google peut mettre 24 h à lire le fichier).
+- [x] AdMob associé à la fiche Google Play et application validée le 22/12/2026 (recherche par **lien Play complet** : le nom du
+  paquet seul ne donnait rien). Examen AdMob en cours (2 à 3 jours en général), diffusion limitée jusque-là.
 
 ### 1.4 Fiche Google Play
 - [ ] Tout le kit (6 langues, captures avec accroche, vidéo, plan de lancement) : [promotion.md](promotion.md).
@@ -138,8 +138,7 @@ faire avant la publication**, qui doit le faire, et dans quel ordre. Les cases `
 ### 1.7 Mise en ligne
 - [ ] Envoyer l'AAB dans le **test fermé** (ou le test interne d'abord), inviter les testeurs (liste d'e-mails ou
   groupe Google), attendre 14 jours si ton compte est concerné (§ 1.1).
-- [x] *Production* : version 105 (1.5.1) envoyée en examen le 22/12/2026, 178 pays. Publication gérée désactivée : mise en
-  ligne automatique dès la validation. (Le déploiement progressif n'existe que pour les mises à jour suivantes.)
+- [x] *Production* : version 105 (1.5.1) **en ligne depuis le 22/12/2026**, 178 pays. (Le déploiement progressif n'existe que pour les mises à jour suivantes.)
 
 ## 2. À faire par Claude (dès que tu lui donnes les éléments)
 
