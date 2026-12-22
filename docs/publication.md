@@ -30,7 +30,8 @@ faire avant la publication**, qui doit le faire, et dans quel ordre. Les cases `
 - [ ] *Toutes les applications › Créer une application* : nom « Prisma Blast », langue par défaut **anglais
   (États-Unis)**, **Jeu**, **Gratuit**, accepter les déclarations. Nom du package (envoyé avec le premier AAB, définitif) :
   `io.github.vernieradrien.prismablast`.
-- [ ] *Fiche Play Store › Gérer les traductions* : ajouter **français (France)**. Google montre la fiche française aux
+- [ ] *Fiche Play Store › Gérer les langues* : **français (France)** rempli le 22/12/2026 (textes, 7 captures promo, image de
+  présentation), enregistré en **brouillon** : à envoyer en examen une fois le jeu en ligne. Google montre la fiche française aux
   téléphones en français et la fiche anglaise à tous les autres (le jeu suit déjà la langue du téléphone).
 - [ ] **Test fermé obligatoire ?** Si ton compte est un compte **personnel créé après le 13 novembre 2023**, Google
   demande un test fermé avec **au moins 12 testeurs pendant 14 jours d'affilée** avant d'ouvrir la production. La
