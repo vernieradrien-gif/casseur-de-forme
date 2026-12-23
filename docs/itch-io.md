@@ -64,9 +64,12 @@ synthétise. Choix à confirmer par le propriétaire avant publication.
 
 ## État
 
-- 23/12/2026 : compte `avappsgames` créé par le propriétaire, page https://avappsgames.itch.io/prisma-blast en **brouillon**
-  (jeu, couverture, 4 captures, textes), jeu testé dans la page (souris, flèches, sauvegarde).
-- Passage en public : *Edit game › Visibility & access › Public*, seulement après accord du propriétaire.
+- 23/12/2026 : compte `avappsgames` créé par le propriétaire ; page https://avappsgames.itch.io/prisma-blast **publique**
+  (accord du propriétaire le même jour) avec le jeu, la couverture, 4 captures et les textes.
+- Vérifié sans connexion, en format téléphone simulé et sur PC : lancement, partie, lien Google Play, plein écran (PC),
+  aucune erreur. Souris, flèches et sauvegarde vérifiées dans Chrome. Pas encore essayé sur un vrai téléphone.
+- À améliorer : le bouton plein écran d'itch.io recouvre un coin de « Paramètres » et de « x1 ».
+- Retirer la page du public : *Edit game › Visibility & access › Draft*.
 - Dons : inactifs tant que le propriétaire n'a pas configuré le paiement (compte et informations fiscales).
 - Mise à jour du jeu : `npm run build:itch`, puis remplacer le ZIP dans *Uploads* et recocher « played in the browser ».
 - Mots-clés : choisir dans la liste ; Entrée valide la suggestion affichée (« 2D » devient « love2d »).
