@@ -16,6 +16,19 @@ function watchErrors(page: Page): string[] {
   return errors;
 }
 
+/** Boutons et liens visibles qui passent sous le bouton plein écran d'itch.io (coin bas droit, environ 38 px). */
+const underCorner = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('button, a')]
+      .filter((e) => (e as HTMLElement).checkVisibility())
+      .filter((e) => {
+        const r = e.getBoundingClientRect();
+        const clip = e.closest('.overlay')?.getBoundingClientRect().bottom ?? Infinity;
+        return r.width > 0 && r.top < clip && r.right > innerWidth - 40 && Math.min(r.bottom, clip) > innerHeight - 40;
+      })
+      .map((e) => e.textContent),
+  );
+
 test('itch.io : aucune pub, lien Google Play, souris, clavier, défaite', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('./?reset');
@@ -24,11 +37,20 @@ test('itch.io : aucune pub, lien Google Play, souris, clavier, défaite', async 
   await expect(play).toHaveAttribute('href', /io\.github\.vernieradrien\.prismablast/);
   await expect(play).toHaveAttribute('target', '_blank');
   await expect(page.getByText(/\(ad\)/i).locator('visible=true')).toHaveCount(0);
-  await page.waitForTimeout(500);
+  await expect(page.locator('.screen.visible')).toHaveCSS('opacity', '1'); // fin du fondu d'ouverture
+  expect(await underCorner(page)).toEqual([]);
+  // Le menu tient en entier au-dessus de la bande.
+  expect(await page.locator('.overlay').evaluate((o) => o.scrollHeight - o.clientHeight)).toBeLessThanOrEqual(0);
   await page.screenshot({ path: 'test-results/screens/itch-1-menu.png' });
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.waitForTimeout(300);
+  expect(await underCorner(page)).toEqual([]);
+  await page.screenshot({ path: 'test-results/screens/itch-1b-parametres.png' });
+  await page.goto('./?reset');
 
   await page.getByRole('button', { name: /^Play/ }).click();
   await expect(page.getByText('Click and drag (or use the arrow keys) to move the cannon')).toBeVisible();
+  expect(await underCorner(page)).toEqual([]);
   await page.screenshot({ path: 'test-results/screens/itch-2-partie.png' });
   const x = () => page.evaluate(() => (window as unknown as { __game: Debug }).__game.state.run.cannon.x);
   const x0 = await x();

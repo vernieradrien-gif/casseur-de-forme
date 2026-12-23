@@ -1370,3 +1370,20 @@ button:disabled {
   color: inherit;
   border-color: #6bff9588;
 }
+
+/* Version itch.io sur ordinateur : bande libre en bas, sous le bouton plein écran d'itch.io (environ 38 px). */
+.itch-strip #app {
+  bottom: 42px;
+}
+
+.itch-strip .panel {
+  box-shadow: 0 42px 0 #0b0b16;
+}
+
+.itch-strip .overlay {
+  box-shadow: 0 42px 0 #07070fe6;
+}
+
+.itch-strip .overlay.menu-mode {
+  box-shadow: 0 42px 0 #07070fe0;
+}

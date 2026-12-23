@@ -425,6 +425,8 @@ window.addEventListener('resize', layout);
 
 // Sur itch.io, le jeu est dans un cadre : les flèches ne doivent pas faire défiler la page autour pendant une partie.
 if (ITCH) {
+  // Sur ordinateur, itch.io pose son bouton plein écran dans le coin bas droit du cadre : on lui laisse une bande.
+  if (matchMedia('(pointer: fine)').matches) document.documentElement.classList.add('itch-strip');
   window.addEventListener('keydown', (e) => {
     if (mode === 'game' && !screens.open && e.key.startsWith('Arrow')) e.preventDefault();
   });
