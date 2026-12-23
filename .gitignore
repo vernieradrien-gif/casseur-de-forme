@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-itch/
 coverage/
 *.log
 .DS_Store
@@ -12,3 +13,6 @@ Image playstore/
 
 # Vidéos courtes pour les réseaux (régénérées par npm run store:shorts)
 store-assets/promo/courtes/
+
+# Archive envoyée sur itch.io (régénérée par npm run build:itch)
+store-assets/itch/*.zip

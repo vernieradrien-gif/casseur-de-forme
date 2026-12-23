@@ -1,3 +1,4 @@
+import { ITCH } from '../edition';
 import { abilityReady, cooldownOf } from '../game/actions';
 import { formatNumber } from '../game/bignum';
 import { isFighting } from '../game/cannon';
@@ -67,7 +68,7 @@ export class Hud {
       this.abilities.push({ id, btn, timer });
     }
 
-    this.hint = el('div', 'control-hint', this.root, t('hintControls'));
+    this.hint = el('div', 'control-hint', this.root, t(ITCH && matchMedia('(pointer: fine)').matches ? 'hintControlsMouse' : 'hintControls'));
 
     this.panel = el('section', 'panel', this.root);
     const row = el('div', 'upgrade-row', this.panel);

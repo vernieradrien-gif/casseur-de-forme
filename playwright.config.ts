@@ -13,10 +13,19 @@ export default defineConfig({
     baseURL: 'http://localhost:4173/',
     trace: 'retain-on-failure',
   },
-  webServer: {
-    command: 'npm run build && npx vite preview --port 4173 --strictPort',
-    url: 'http://localhost:4173/',
-    reuseExistingServer: true,
-    timeout: 120_000,
-  },
+  webServer: [
+    {
+      command: 'npm run build && npx vite preview --port 4173 --strictPort',
+      url: 'http://localhost:4173/',
+      reuseExistingServer: true,
+      timeout: 120_000,
+    },
+    // Variante itch.io (e2e/itch.spec.ts).
+    {
+      command: 'npm run build:itch && npx vite preview --outDir dist-itch --port 4174 --strictPort',
+      url: 'http://localhost:4174/',
+      reuseExistingServer: true,
+      timeout: 120_000,
+    },
+  ],
 });

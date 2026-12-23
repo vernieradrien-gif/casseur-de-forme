@@ -42,6 +42,7 @@ import { AutoPlayer, spendCoins } from './game/autoplayer';
 import { STEP, step } from './game/simulation';
 import { W } from './game/state';
 import { setLanguage, t } from './i18n';
+import { ITCH } from './edition';
 import { isNative, setupPlatform } from './platform';
 import { Effects } from './render/effects';
 import { Renderer } from './render/renderer';
@@ -122,6 +123,7 @@ function vibrate(ms: number | number[]): void {
 // ------------------------------------------------------------ Publicités
 
 async function rewarded(placement: RewardPlacement): Promise<boolean> {
+  if (ITCH) return false;
   if (adBusy) return false;
   adBusy = true;
   try {
@@ -420,6 +422,13 @@ const input = new TouchInput(
 );
 
 window.addEventListener('resize', layout);
+
+// Sur itch.io, le jeu est dans un cadre : les flèches ne doivent pas faire défiler la page autour pendant une partie.
+if (ITCH) {
+  window.addEventListener('keydown', (e) => {
+    if (mode === 'game' && !screens.open && e.key.startsWith('Arrow')) e.preventDefault();
+  });
+}
 
 // Le navigateur n'autorise le son qu'après un premier geste.
 const unlockAudio = () => audio.unlock();
@@ -797,7 +806,7 @@ void setupPlatform({
 });
 
 // PWA : le jeu reste jouable hors connexion (version web publiée uniquement).
-if (!isNative && import.meta.env.PROD && 'serviceWorker' in navigator) {
+if (!isNative && !ITCH && import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => void navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
 
@@ -805,7 +814,7 @@ if (!isNative && import.meta.env.PROD && 'serviceWorker' in navigator) {
 void initCloud();
 
 // Prépare les publicités (consentement UMP sur Android) sans bloquer le démarrage.
-void createAds(isNative).then((a) => (ads = a));
+if (!ITCH) void createAds(isNative).then((a) => (ads = a));
 
 // Pour les tests automatiques et les vidéos de la fiche (Playwright) : accès à l'état.
 (window as unknown as { __game?: unknown }).__game = { state, settings: () => settings, effects, STEP, screen: () => screens.open, mode: () => mode,

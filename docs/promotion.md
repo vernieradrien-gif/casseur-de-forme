@@ -85,6 +85,10 @@ Où : r/AndroidGaming, r/playmygame, r/IndieGaming, r/indiegames, r/shmups (si l
 Canvas 2D and the music is synthesized with Web Audio » — expliquer en quelques paragraphes comment, avec 2 ou 3
 captures. Ce genre de post amène des curieux et des développeurs qui partagent.
 
+## 3 bis. itch.io
+
+Version jouable dans le navigateur, avec lien vers Google Play : voir [itch-io.md](itch-io.md).
+
 ## 4. Sites et chaînes de jeux mobiles
 
 Envoyer un court e-mail à des sites, blogs et chaînes YouTube de jeux mobiles indépendants (ils reçoivent beaucoup

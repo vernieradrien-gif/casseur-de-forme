@@ -280,26 +280,32 @@ export function deserialize(raw: unknown): Loaded {
   return { state, settings, extra, savedAt: num(d.savedAt, 0), hasRun };
 }
 
-export function loadGame(storage: Storage = localStorage): Loaded {
+/**
+ * Stockage du navigateur. Dans un cadre intégré (itch.io), le simple accès à `localStorage` peut lever une erreur quand
+ * les cookies tiers sont bloqués : il se fait donc toujours à l'intérieur d'un `try`.
+ */
+const browserStorage = (): Storage => localStorage;
+
+export function loadGame(storage?: Storage): Loaded {
   try {
-    const text = storage.getItem(SAVE_KEY);
+    const text = (storage ?? browserStorage()).getItem(SAVE_KEY);
     return deserialize(text ? JSON.parse(text) : null);
   } catch {
     return deserialize(null);
   }
 }
 
-export function saveGame(state: GameState, settings: Settings, extra: Extra, storage: Storage = localStorage, now = Date.now()): void {
+export function saveGame(state: GameState, settings: Settings, extra: Extra, storage?: Storage, now = Date.now()): void {
   try {
-    storage.setItem(SAVE_KEY, JSON.stringify(serialize(state, settings, extra, now)));
+    (storage ?? browserStorage()).setItem(SAVE_KEY, JSON.stringify(serialize(state, settings, extra, now)));
   } catch {
     // Stockage plein ou indisponible (navigation privée) : on continue sans sauvegarder.
   }
 }
 
-export function clearSave(storage: Storage = localStorage): void {
+export function clearSave(storage?: Storage): void {
   try {
-    storage.removeItem(SAVE_KEY);
+    (storage ?? browserStorage()).removeItem(SAVE_KEY);
   } catch {
     // ignoré
   }

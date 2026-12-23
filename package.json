@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
+    "build:itch": "tsc --noEmit && vite build --mode itch --outDir dist-itch && node scripts/itch-zip.mjs",
     "preview": "vite preview --host",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -15,7 +16,8 @@
     "store": "npm run build && node scripts/store-assets.mjs",
     "store:promo": "node scripts/store-promo.mjs",
     "store:video": "node scripts/store-video.mjs",
-    "store:shorts": "npm run build && node scripts/store-shorts.mjs"
+    "store:shorts": "npm run build && node scripts/store-shorts.mjs",
+    "store:itch": "node scripts/store-itch.mjs"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.5.3",

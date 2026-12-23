@@ -1361,3 +1361,12 @@ button:disabled {
   border-color: #ff6bd688;
   min-height: 56px;
 }
+
+/* Version itch.io : lien vers Google Play à la place des pubs. */
+.play-link {
+  box-sizing: border-box;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  border-color: #6bff9588;
+}

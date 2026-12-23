@@ -1,3 +1,4 @@
+import { ITCH, PLAY_URL } from '../edition';
 import { startingCoins, workshopMaxed } from '../game/actions';
 import { formatNumber } from '../game/bignum';
 import visual from '../config/visual.json';
@@ -284,31 +285,8 @@ export class Screens {
       toggleClass(daily, 'done', claim);
     });
 
-    // Les deux pubs récompensées côte à côte.
-    const ads = el('div', 'menu-ads', s);
-
-    // Boost (pub récompensée).
-    const boost = button('menu-btn boost-btn', ads, undefined, () => this.app.boostAd());
-    const bMain = el('span', 'btn-main', boost);
-    const bSub = el('span', 'btn-sub', boost);
-    this.on('menu', () => {
-      const remaining = this.app.boostRemaining();
-      const wait = this.app.boostWait();
-      setText(bMain, remaining > 0 ? t('menu.boostActive', { time: formatDuration(remaining) }) : wait > 0 ? t('menu.boostWait', { time: formatDuration(wait) }) : t('menu.boost'));
-      setText(bSub, t('menu.boostDesc'));
-      setDisabled(boost, remaining > 0 || wait > 0);
-    });
-
-    // Gemmes contre une pub (au plus 3 par jour).
-    const gemAd = button('menu-btn gem-ad-btn', ads, undefined, () => this.app.gemAd());
-    const gMain = el('span', 'btn-main', gemAd);
-    const gSub = el('span', 'btn-sub', gemAd);
-    this.on('menu', () => {
-      const left = gemAdsLeft(this.app.state().meta);
-      setText(gMain, left > 0 ? t('menu.gemAd', { gems: BALANCE.gemAds.gems }) : t('menu.gemAdDone'));
-      setText(gSub, t('menu.gemAdLeft', { left, total: BALANCE.gemAds.perDay }));
-      setDisabled(gemAd, left <= 0);
-    });
+    if (ITCH) this.playLink(s);
+    else this.buildMenuAds(s);
 
     const grid = el('div', 'menu-grid', s);
     const nav: [ScreenId, string][] = [
@@ -797,18 +775,58 @@ export class Screens {
     button('menu-btn secondary', col, t('mainMenu'), () => this.app.toMenu());
   }
 
+  /** Les deux pubs récompensées du menu, côte à côte. */
+  private buildMenuAds(s: HTMLElement): void {
+    const ads = el('div', 'menu-ads', s);
+
+    // Boost (pub récompensée).
+    const boost = button('menu-btn boost-btn', ads, undefined, () => this.app.boostAd());
+    const bMain = el('span', 'btn-main', boost);
+    const bSub = el('span', 'btn-sub', boost);
+    this.on('menu', () => {
+      const remaining = this.app.boostRemaining();
+      const wait = this.app.boostWait();
+      setText(bMain, remaining > 0 ? t('menu.boostActive', { time: formatDuration(remaining) }) : wait > 0 ? t('menu.boostWait', { time: formatDuration(wait) }) : t('menu.boost'));
+      setText(bSub, t('menu.boostDesc'));
+      setDisabled(boost, remaining > 0 || wait > 0);
+    });
+
+    // Gemmes contre une pub (au plus 3 par jour).
+    const gemAd = button('menu-btn gem-ad-btn', ads, undefined, () => this.app.gemAd());
+    const gMain = el('span', 'btn-main', gemAd);
+    const gSub = el('span', 'btn-sub', gemAd);
+    this.on('menu', () => {
+      const left = gemAdsLeft(this.app.state().meta);
+      setText(gMain, left > 0 ? t('menu.gemAd', { gems: BALANCE.gemAds.gems }) : t('menu.gemAdDone'));
+      setText(gSub, t('menu.gemAdLeft', { left, total: BALANCE.gemAds.perDay }));
+      setDisabled(gemAd, left <= 0);
+    });
+  }
+
+  /** Version itch.io : lien vers l'application, à la place des boutons de pub récompensée. */
+  private playLink(parent: HTMLElement): void {
+    const a = el('a', 'menu-btn play-link', parent);
+    a.href = PLAY_URL;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    el('span', 'btn-main', a, t('playStore'));
+    el('span', 'btn-sub', a, t('playStoreDesc'));
+  }
+
   private buildGameOver(): void {
     const s = this.screen('gameOver', t('gameOver'));
     const level = el('p', 'big-line', s);
     const best = el('p', 'line', s);
     const earned = el('p', 'line earned', s);
     const col = el('div', 'menu-col', s);
-    const cont = button('menu-btn primary ad-btn', col, undefined, () => this.app.continueAd());
+    const ads = el('div', ITCH ? 'hidden' : 'menu-col', col);
+    const cont = button('menu-btn primary ad-btn', ads, undefined, () => this.app.continueAd());
     el('span', 'btn-main', cont, t('continueAd'));
     el('span', 'btn-sub', cont, t('continueAdDesc'));
-    const dbl = button('menu-btn ad-btn', col, undefined, () => this.app.doubleAd());
-    button('menu-btn', col, t('playAgain'), () => this.app.replay());
+    const dbl = button('menu-btn ad-btn', ads, undefined, () => this.app.doubleAd());
+    button(ITCH ? 'menu-btn primary' : 'menu-btn', col, t('playAgain'), () => this.app.replay());
     button('menu-btn secondary', col, t('mainMenu'), () => this.app.toMenu());
+    if (ITCH) this.playLink(col);
     el('p', 'hint', s, t('gameOverHint'));
     this.on('gameOver', () => {
       const st = this.app.state();
@@ -830,8 +848,8 @@ export class Screens {
     currencyIcon('diamond', gain);
     const value = el('span', '', gain);
     const col = el('div', 'menu-col', s);
-    button('menu-btn primary ad-btn', col, t('doubleOffline'), () => this.app.collectOffline(true));
-    button('menu-btn', col, t('collect'), () => this.app.collectOffline(false));
+    if (!ITCH) button('menu-btn primary ad-btn', col, t('doubleOffline'), () => this.app.collectOffline(true));
+    button(ITCH ? 'menu-btn primary' : 'menu-btn', col, t('collect'), () => this.app.collectOffline(false));
     this.on('welcome', () => {
       const g = this.app.offlineGain();
       setText(text, t('welcomeText', { time: formatDuration(g.seconds) }));

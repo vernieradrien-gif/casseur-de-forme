@@ -103,6 +103,7 @@ npm run dev      # serveur local
 npm test         # tests unitaires (Vitest)
 npm run e2e      # tests de bout en bout au format téléphone (Playwright)
 npm run sim      # simulation d'équilibrage sans rendu (joueurs automatiques)
+npm run build:itch  # variante itch.io et son archive ZIP (docs/itch-io.md)
 npm run build    # vérification TypeScript + construction dans dist/
 npm run icons    # régénère les icônes PNG depuis public/icon.svg
 npm run store    # images de la fiche Google Play (captures 1080 × 1920, présentation 1024 × 500) dans store-assets/
@@ -113,6 +114,13 @@ Chaque push sur `main` publie le jeu sur GitHub Pages (`.github/workflows/deploy
 branche `ccr-*` construit l'APK et le publie dans la release `android-latest` (`.github/workflows/android.yml`).
 
 ## Décisions prises
+
+### Variante itch.io (23/12/2026)
+- **Sans fausse pub** : `npm run build:itch` remplace les boutons de pub par un lien Google Play ; les versions Android et
+  GitHub Pages ne changent pas. Les bonus liés aux pubs (continuer, doubler, boost, gemmes) n'existent donc pas sur itch.io.
+- **Stockage bloqué** : dans un cadre intégré, l'accès à `localStorage` peut lever une erreur ; le jeu démarre alors sans
+  sauvegarde au lieu de planter (toutes versions).
+- Textes, réglages et étapes : [docs/itch-io.md](docs/itch-io.md).
 
 ### Version 1.5.0
 - **Avis** : demandé après une victoire contre un boss (moment positif), jamais après une défaite ni en mode
