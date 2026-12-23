@@ -24,6 +24,27 @@ un record dans les textes.
 | 2 | `niveau-1-vs-150.mp4` | Niveau 1… puis niveau 150 😅 Tu irais jusqu'où ? Prisma Blast, gratuit sur Google Play. #jeumobile #indiegame #arcade #gamedev #neon |
 | 3 | `super-boss.mp4` | Un super boss tous les 10 niveaux. Tu tiens combien de temps ? 👀 Prisma Blast, gratuit sur Google Play. #jeumobile #jeuandroid #bossfight #arcade #indiegame |
 
+## YouTube (Shorts)
+
+- **Nom** : AVApps · **Pseudo** : `@avappsgames`
+- **Photo** : logo AV APPS du compte Google · **Bannière** : `store-assets/promo/banniere-youtube.png`
+  (`node scripts/store-youtube.mjs`)
+- **Lien de profil** : la fiche Google Play (les liens dans la description d'un Short ne sont pas cliquables)
+- **Description de la chaîne** :
+  > Prisma Blast, un jeu de tir arcade néon qui se joue à un doigt. Glisse, tire et brise des formes géantes : 250 niveaux,
+  > 5 mondes, 11 canons et un super boss tous les 10 niveaux. Jeu indépendant français, gratuit sur Google Play.
+  > Contact : avapps.support@gmail.com
+
+| Ordre | Fichier | Titre du Short |
+|---|---|---|
+| 1 | `un-doigt.mp4` | Ce jeu se joue avec UN doigt 💥 #shorts |
+| 2 | `niveau-1-vs-150.mp4` | Niveau 1 vs niveau 150 😅 #shorts |
+| 3 | `super-boss.mp4` | Tu tiens combien de temps face à ce super boss ? #shorts |
+
+Description de chaque Short : le texte Instagram, le lien Google Play et les mêmes mots-clés. Audience : « Non, ce n'est pas
+conçu pour les enfants », cohérent avec le public déclaré sur Google Play (13 ans et plus) ; à faire confirmer par le
+propriétaire à la première vidéo.
+
 ## Rythme
 
 Trois publications par semaine, la même vidéo sur les deux réseaux, vers 18 h – 20 h (mardi, jeudi, samedi). Répondre aux
