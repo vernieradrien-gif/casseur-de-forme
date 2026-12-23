@@ -28,8 +28,7 @@ un record dans les textes.
 
 - **Nom** : AVApps · **Pseudo** : `@avappsgames`
 - **Adresse** : https://www.youtube.com/@avappsgames (chaîne créée le 23/12/2026)
-- **État au 23/12/2026** : bannière, description et lien saisis dans YouTube Studio, à publier après accord du propriétaire ;
-  aucune vidéo envoyée (l'envoi vaut acceptation des conditions de YouTube : accord demandé avant)
+- **État** : bannière, description et lien Google Play publiés le 23/12/2026
 - **Photo** : logo AV APPS du compte Google · **Bannière** : `store-assets/promo/banniere-youtube.png`
   (`node scripts/store-youtube.mjs`)
 - **Lien de profil** : la fiche Google Play (les liens dans la description d'un Short ne sont pas cliquables)
@@ -45,8 +44,9 @@ un record dans les textes.
 | 3 | `super-boss.mp4` | Tu tiens combien de temps face à ce super boss ? #shorts |
 
 Description de chaque Short : le texte Instagram, le lien Google Play et les mêmes mots-clés. Audience : « Non, ce n'est pas
-conçu pour les enfants », cohérent avec le public déclaré sur Google Play (13 ans et plus) ; à faire confirmer par le
-propriétaire à la première vidéo.
+conçu pour les enfants » (confirmé par le propriétaire le 23/12/2026, cohérent avec Google Play : 13 ans et plus). Promotion
+rémunérée : non (son propre jeu). Utilisation de l'IA : non (aucune personne, aucun lieu réel, aucune scène réaliste).
+Saisir le titre avec une espace après le dernier mot-clé, sinon YouTube le complète et la suite part dans le titre.
 
 ## Rythme
 
@@ -64,6 +64,6 @@ d'abonnements en masse.
 
 ## Publications
 
-| Date | Vidéo | Instagram | TikTok |
-|---|---|---|---|
-| 23/12/2026 | `un-doigt` | https://www.instagram.com/reel/DhSaUqvq407/ | https://www.tiktok.com/@avappsgames/video/7722444435031592194 |
+| Date | Vidéo | Instagram | TikTok | YouTube |
+|---|---|---|---|---|
+| 23/12/2026 | `un-doigt` | https://www.instagram.com/reel/DhSaUqvq407/ | https://www.tiktok.com/@avappsgames/video/7722444435031592194 | https://www.youtube.com/shorts/OcJ7NTY_jks |
