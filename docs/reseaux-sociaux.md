@@ -27,6 +27,9 @@ un record dans les textes.
 ## YouTube (Shorts)
 
 - **Nom** : AVApps · **Pseudo** : `@avappsgames`
+- **Adresse** : https://www.youtube.com/@avappsgames (chaîne créée le 23/12/2026)
+- **État au 23/12/2026** : bannière, description et lien saisis dans YouTube Studio, à publier après accord du propriétaire ;
+  aucune vidéo envoyée (l'envoi vaut acceptation des conditions de YouTube : accord demandé avant)
 - **Photo** : logo AV APPS du compte Google · **Bannière** : `store-assets/promo/banniere-youtube.png`
   (`node scripts/store-youtube.mjs`)
 - **Lien de profil** : la fiche Google Play (les liens dans la description d'un Short ne sont pas cliquables)
