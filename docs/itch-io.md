@@ -27,7 +27,7 @@ Elle est testée par `e2e/itch.spec.ts`.
 | Embed options | Embed in page, 450 × 800 |
 | Frame options | Mobile friendly (portrait) · Fullscreen button · pas de barres de défilement |
 | Genre | Shooter |
-| Tags | arcade, neon, shoot-em-up, boss-battle, mobile, one-button, singleplayer, 2d, short, incremental |
+| Tags | arcade, neon, shoot-em-up, boss-battle, mobile, singleplayer |
 | App store links | Google Play : https://play.google.com/store/apps/details?id=io.github.vernieradrien.prismablast |
 | Community | Comments |
 | Visibility | Draft jusqu'à l'accord du propriétaire |
@@ -62,9 +62,11 @@ synthétise. Choix à confirmer par le propriétaire avant publication.
 >
 > *Jeu disponible en français : Settings › Language.*
 
-## Étapes
+## État
 
-1. Le propriétaire crée le compte (e-mail, mot de passe, conditions). Pseudo conseillé : `avappsgames`.
-2. Claude crée la page en brouillon, envoie le ZIP et les images, puis teste le jeu dans la page.
-3. Le propriétaire valide, Claude passe la page en public.
-4. Dons : à activer par le propriétaire (compte de paiement et informations fiscales).
+- 23/12/2026 : compte `avappsgames` créé par le propriétaire, page https://avappsgames.itch.io/prisma-blast en **brouillon**
+  (jeu, couverture, 4 captures, textes), jeu testé dans la page (souris, flèches, sauvegarde).
+- Passage en public : *Edit game › Visibility & access › Public*, seulement après accord du propriétaire.
+- Dons : inactifs tant que le propriétaire n'a pas configuré le paiement (compte et informations fiscales).
+- Mise à jour du jeu : `npm run build:itch`, puis remplacer le ZIP dans *Uploads* et recocher « played in the browser ».
+- Mots-clés : choisir dans la liste ; Entrée valide la suggestion affichée (« 2D » devient « love2d »).
