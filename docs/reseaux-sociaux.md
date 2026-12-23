@@ -42,4 +42,4 @@ d'abonnements en masse.
 
 | Date | Vidéo | Instagram | TikTok |
 |---|---|---|---|
-| 23/12/2026 | `un-doigt` | https://www.instagram.com/reel/DhSaUqvq407/ | envoyée, examen TikTok |
+| 23/12/2026 | `un-doigt` | https://www.instagram.com/reel/DhSaUqvq407/ | https://www.tiktok.com/@avappsgames/video/7722444435031592194 |
