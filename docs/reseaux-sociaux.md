@@ -67,3 +67,7 @@ d'abonnements en masse.
 | Date | Vidéo | Instagram | TikTok | YouTube |
 |---|---|---|---|---|
 | 23/12/2026 | `un-doigt` | https://www.instagram.com/reel/DhSaUqvq407/ | https://www.tiktok.com/@avappsgames/video/7722444435031592194 | https://www.youtube.com/shorts/OcJ7NTY_jks |
+
+À revérifier : le 23/12/2026, 15 minutes après l'envoi, YouTube classait `un-doigt` en vidéo ordinaire et non en Short
+(`/shorts/<id>` renvoie vers `/watch`), alors que le fichier est bien en 1080 × 1920 et dure 18 s. Si c'est toujours le cas
+au prochain envoi, essayer un MP4 non fragmenté (piste possible, non prouvée) et demander avant de remplacer la vidéo.
