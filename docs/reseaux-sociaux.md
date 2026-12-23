@@ -5,11 +5,11 @@ propriétaire uniquement, jamais notés ici.
 
 ## Profil
 
-- **Pseudo** : `prismablast.game` (`prismablast` est déjà pris sur TikTok). Secours : `playprismablast`.
-- **Nom affiché** : Prisma Blast
-- **Photo** : `public/icon-512.png`
+- **Pseudo** : `avappsgames` sur les deux réseaux (choisi par le propriétaire).
+- **Photo** : icône du jeu (`public/icon-512.png`) sur Instagram, logo AV APPS (mis par le propriétaire) sur TikTok
 - **Lien** : `https://play.google.com/store/apps/details?id=io.github.vernieradrien.prismablast`
-- **Bio** (80 caractères au plus sur TikTok) : `Tir arcade néon à un doigt 💥 Jeu indé français, gratuit sur Android`
+  (dans la légende de chaque vidéo ; lien de profil Instagram : modifiable seulement depuis l'appli mobile)
+- **Bio** (80 caractères au plus sur TikTok) : `Prisma Blast 💥 Tir arcade néon à un doigt, gratuit sur Google Play`
 
 ## Vidéos
 
@@ -31,3 +31,15 @@ commentaires. Au bout de deux semaines, comparer les vues et refaire des vidéos
 
 Chaque publication est validée par le propriétaire avant l'envoi. Pas d'abonnés, de vues ni d'avis achetés, pas
 d'abonnements en masse.
+
+## Envoi (depuis Chrome)
+
+- L'outil refuse les fichiers de plus de 10 Mo : recompresser la vidéo si besoin et vérifier le début et les couleurs.
+- Instagram : choisir le format 9:16 (carré par défaut). Mention IA désactivée (vidéo du jeu, pas une image réaliste générée).
+- TikTok : *Divulguer le contenu* › **Ta marque** (obligatoire pour promouvoir son propre produit).
+
+## Publications
+
+| Date | Vidéo | Instagram | TikTok |
+|---|---|---|---|
+| 23/12/2026 | `un-doigt` | https://www.instagram.com/reel/DhSaUqvq407/ | envoyée, examen TikTok |
