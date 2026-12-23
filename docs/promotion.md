@@ -39,6 +39,9 @@ Le canal gratuit le plus efficace pour un jeu mobile. La vidéo `video-fr.webm` 
 l'éditeur CapCut). **Ajouter une musique tendance dans l'éditeur de l'appli** : les vidéos avec un son populaire
 sont bien plus montrées.
 
+Trois vidéos courtes en MP4 avec le son du jeu (`npm run store:shorts`), les textes et le calendrier de publication sont
+dans [reseaux-sociaux.md](reseaux-sociaux.md).
+
 Idées de vidéos suivantes (filmer l'écran du téléphone, 10 à 20 s chacune) : la destruction d'un super boss, « le
 niveau 1 contre le niveau 150 », un canon légendaire débloqué, « j'ai codé ce jeu tout seul ».
 **Rythme** : 3 vidéos par semaine pendant un mois ; c'est la régularité qui fait décoller un compte.

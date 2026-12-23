@@ -9,3 +9,6 @@ playwright-report/
 # Sorties locales de publication (AAB signés, anciennes captures)
 *.aab
 Image playstore/
+
+# Vidéos courtes pour les réseaux (régénérées par npm run store:shorts)
+store-assets/promo/courtes/

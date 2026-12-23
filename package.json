@@ -14,7 +14,8 @@
     "icons": "node scripts/icon-design.mjs && node scripts/make-icons.mjs",
     "store": "npm run build && node scripts/store-assets.mjs",
     "store:promo": "node scripts/store-promo.mjs",
-    "store:video": "node scripts/store-video.mjs"
+    "store:video": "node scripts/store-video.mjs",
+    "store:shorts": "npm run build && node scripts/store-shorts.mjs"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.5.3",
