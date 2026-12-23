@@ -68,8 +68,9 @@ synthétise. Choix à confirmer par le propriétaire avant publication.
   (accord du propriétaire le même jour) avec le jeu, la couverture, 4 captures et les textes.
 - Vérifié sans connexion, en format téléphone simulé et sur PC : lancement, partie, lien Google Play, plein écran (PC),
   aucune erreur. Souris, flèches et sauvegarde vérifiées dans Chrome. Pas encore essayé sur un vrai téléphone.
-- À améliorer : le bouton plein écran d'itch.io recouvre un coin de « Paramètres » et de « x1 ».
+- Sur ordinateur, le jeu laisse une bande libre de 42 px en bas (`.itch-strip`) sous le bouton plein écran d'itch.io.
 - Retirer la page du public : *Edit game › Visibility & access › Draft*.
 - Dons : inactifs tant que le propriétaire n'a pas configuré le paiement (compte et informations fiscales).
-- Mise à jour du jeu : `npm run build:itch`, puis remplacer le ZIP dans *Uploads* et recocher « played in the browser ».
+- Mise à jour du jeu : `npm run build:itch`, puis envoyer le ZIP dans *Uploads* : même nom, il remplace
+  l'ancien. Recocher « played in the browser », puis *Save*.
 - Mots-clés : choisir dans la liste ; Entrée valide la suggestion affichée (« 2D » devient « love2d »).
