@@ -34,6 +34,10 @@ faire avant la publication**, qui doit le faire, et dans quel ordre. Les cases `
   présentation), **envoyé en examen le 22/12/2026** ; déclaration
   « éléments d'IA » : ne pas signaler (choix du propriétaire). Google montre la fiche française aux
   téléphones en français et la fiche anglaise à tous les autres (le jeu suit déjà la langue du téléphone).
+- [ ] **Fiche complète en 6 langues, prête le 29/12/2026, pas encore envoyée en examen** : anglais refait (nom « Prisma Blast:
+  Shape Shooter », textes, 7 captures promo, image, vidéo) ; allemand, espagnol (es-ES et es-419), italien et portugais (pt-BR)
+  ajoutés. Éléments d'IA : « Ne pas signaler », comme le 22/12. Reste à faire : *Vue d'ensemble de la publication › Envoyer 11
+  modifications pour examen* (publication automatique une fois l'examen passé).
 - [ ] **Test fermé obligatoire ?** Si ton compte est un compte **personnel créé après le 13 novembre 2023**, Google
   demande un test fermé avec **au moins 12 testeurs pendant 14 jours d'affilée** avant d'ouvrir la production. La
   page d'aide de Google parle du test « de leur application » : compte sur ce test pour cette nouvelle appli aussi.

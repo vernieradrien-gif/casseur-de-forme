@@ -19,8 +19,9 @@ production).
    es-419), portugais (pt-BR), allemand, italien. Chaque langue = une fiche de plus dans la recherche.
 2. **Images** : pour chaque langue, les 7 captures de `store-assets/promo/<langue>/` **dans l'ordre** (les 2
    premières sont les plus vues) et l'image de présentation de la même langue.
-3. **Vidéo** : mettre `video-en.webm` sur YouTube (« Non répertoriée » suffit), coller le lien dans *Vidéo
-   promotionnelle*. La vidéo s'affiche en haut de la fiche et augmente le taux d'installation.
+3. **Vidéo** : `video-en.webm` coupée de ses 2,4 premières secondes (écran noir) → `video-en-envoi.webm`, en ligne « Non
+   répertoriée » sur la chaîne AVApps le 29/12/2026 : https://www.youtube.com/watch?v=q4bbFp2uI6k. Mise dans la fiche anglaise,
+   elle sert aussi aux autres langues, français compris (pas encore de version française en ligne).
 4. **Tags** : Arcade, Shoot'em up, Hors ligne, Solo, Stylisé.
 5. **Expériences sur la fiche** (*Croissance › Expériences sur la fiche Play Store*) : tester l'image de présentation
    actuelle contre une variante, ou l'ordre des captures, sur 50 % des visiteurs pendant 2 à 3 semaines. Garder ce
