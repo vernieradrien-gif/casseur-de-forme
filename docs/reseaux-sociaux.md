@@ -67,15 +67,14 @@ d'abonnements en masse.
 | Date | Vidéo | Instagram | TikTok | YouTube |
 |---|---|---|---|---|
 | 23/12/2026 | `un-doigt` | https://www.instagram.com/reel/DhSaUqvq407/ | https://www.tiktok.com/@avappsgames/video/7722444435031592194 | https://www.youtube.com/shorts/OcJ7NTY_jks |
-| 30/12/2026 | `niveau-1-vs-150` | à publier (voir ci-dessous) | https://www.tiktok.com/@avappsgames/video/7725067066394299670 | https://www.youtube.com/shorts/v_jAmAY9pZo |
+| 30/12/2026 | `niveau-1-vs-150` | https://www.instagram.com/reel/DhkryZYq3G-/ | https://www.tiktok.com/@avappsgames/video/7725067066394299670 | https://www.youtube.com/shorts/v_jAmAY9pZo |
 
 À revérifier : le 23/12/2026, 15 minutes après l'envoi, YouTube classait `un-doigt` en vidéo ordinaire et non en Short
 (`/shorts/<id>` renvoie vers `/watch`), alors que le fichier est bien en 1080 × 1920 et dure 18 s. Si c'est toujours le cas
 au prochain envoi, essayer un MP4 non fragmenté (piste possible, non prouvée) et demander avant de remplacer la vidéo.
 
-Le 30/12/2026, Instagram a refusé l'envoi (« Une erreur s'est produite »), puis a affiché un choix obligatoire sur les
-publicités (données personnelles ou abonnement payant) : à faire par le propriétaire. Vérifier ensuite sur le profil que la vidéo
-n'est pas déjà passée, puis la publier.
+Si Instagram répond « Une erreur s'est produite » à l'envoi, recharger le profil : le 30/12/2026, il attendait un choix sur les
+publicités (le propriétaire a choisi l'usage gratuit avec publicités). Vérifier que la vidéo n'est pas déjà passée avant de réessayer.
 
 `niveau-1-vs-150` a été refilmée le 30/12/2026 : l'ancienne prise restait figée de 0,15 à 2,9 s. `super-boss` saccade aussi
 (168 images pour 16 s) : la refilmer (`npm run build`, puis `node scripts/store-shorts.mjs super-boss`) et la contrôler avant l'envoi.
