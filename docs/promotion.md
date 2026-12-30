@@ -57,6 +57,8 @@ niveau 1 contre le niveau 150 », un canon légendaire débloqué, « j'ai codé
 
 ## 2 bis. Message aux testeurs
 
+**Étape sautée le 30/12/2026** (décision du propriétaire : aucun moyen de joindre les testeurs). Texte gardé au cas où.
+
 À envoyer aux testeurs du test fermé, par le canal habituel. Demander un avis **sincère**, sans rien offrir en échange et
 sans réclamer 5 étoiles (interdit par Google).
 
@@ -75,6 +77,8 @@ Google demande ensuite de désinstaller puis réinstaller le jeu : **la progress
 (Étapes décrites par Google pour les bêtas, non vérifiées pour notre test fermé.)
 
 ## 3. Reddit
+
+Claude ne peut pas ouvrir Reddit : c'est le propriétaire qui lit les règles et publie, depuis son téléphone.
 
 Toujours **lire les règles** du sous-forum avant de poster (certains n'autorisent l'autopromotion que certains
 jours, ou demandent une étiquette « Self-promotion »), se présenter comme le développeur, et répondre à tous les
