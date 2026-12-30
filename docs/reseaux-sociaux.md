@@ -81,6 +81,9 @@ d'abonnements en masse.
 | 23/12/2026 | `un-doigt` | https://www.instagram.com/reel/DhSaUqvq407/ | https://www.tiktok.com/@avappsgames/video/7722444435031592194 | https://www.youtube.com/shorts/OcJ7NTY_jks |
 | 30/12/2026 | `niveau-1-vs-150` | https://www.instagram.com/reel/DhkryZYq3G-/ | https://www.tiktok.com/@avappsgames/video/7725067066394299670 | https://www.youtube.com/shorts/v_jAmAY9pZo |
 | 02/01/2027, 18 h | `super-boss` | tâche automatique (Instagram ne programme pas depuis le web) | programmée dans TikTok Studio | programmée : https://www.youtube.com/shorts/azIrTzOz0ZQ |
+| 05/01/2027, 18 h | `en/un-doigt` | tâche automatique | programmée dans TikTok Studio | programmée : https://www.youtube.com/shorts/HZTEm7efgCY |
+| 07/01/2027, 18 h | `en/niveau-1-vs-150` | tâche automatique | programmée dans TikTok Studio | programmée : https://www.youtube.com/shorts/kNGoCZ9luxo |
+| 09/01/2027, 18 h | `en/super-boss` | tâche automatique | programmée dans TikTok Studio | programmée : https://www.youtube.com/shorts/hVzdcyXsjis |
 
 ### Relevé du 30/12/2026 (vers 17 h)
 
@@ -88,6 +91,8 @@ d'abonnements en masse.
 |---|---|---|---|
 | `un-doigt` (23/12) | 137 vues | 165 | 1 |
 | `niveau-1-vs-150` (30/12) | 115 | 79 | 71 |
+
+À savoir : YouTube a classé `un-doigt` (23/12) dans « Vidéos » et non dans « Shorts », ce qui peut expliquer son unique vue. Les suivantes sont bien dans « Shorts ».
 
 Play Console, 28 derniers jours : 1 acquisition d'appareil. La fiche publique affiche « 10+ téléchargements » (tests compris, sans doute).
 
