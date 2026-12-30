@@ -55,6 +55,25 @@ niveau 1 contre le niveau 150 », un canon légendaire débloqué, « j'ai codé
 > One finger vs giant neon bosses 💥 My arcade shooter Prisma Blast is out on Google Play!
 > #mobilegame #androidgame #indiegame #arcade #shmup #gamedev #neon
 
+## 2 bis. Message aux testeurs
+
+À envoyer aux testeurs du test fermé, par le canal habituel. Demander un avis **sincère**, sans rien offrir en échange et
+sans réclamer 5 étoiles (interdit par Google).
+
+> Salut ! Prisma Blast est sorti sur Google Play 🎉 Merci de l'avoir testé, c'est grâce à toi qu'il a pu être publié.
+>
+> Si tu as deux minutes, un avis sincère sur la fiche m'aiderait beaucoup, même court :
+> https://play.google.com/store/apps/details?id=io.github.vernieradrien.prismablast
+>
+> Si le Play Store te dit que ton avis est privé, c'est que tu es encore inscrit au test. Réponds-moi et je t'explique.
+>
+> Et si le jeu t'a plu, partage le lien autour de toi. Merci !
+
+**Si un testeur répond que son avis est privé** : un testeur encore inscrit ne peut pas laisser d'avis public. Pour quitter
+la bêta : Play Store › icône de profil › *Gérer les applications et l'appareil* › *Bêta* › Prisma Blast › *Quitter*.
+Google demande ensuite de désinstaller puis réinstaller le jeu : **la progression peut être perdue**, le prévenir avant.
+(Étapes décrites par Google pour les bêtas, non vérifiées pour notre test fermé.)
+
 ## 3. Reddit
 
 Toujours **lire les règles** du sous-forum avant de poster (certains n'autorisent l'autopromotion que certains
