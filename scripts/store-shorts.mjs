@@ -2,6 +2,7 @@
 // YouTube Shorts. Un « doigt » simulé joue par le vrai contrôle tactile : temps de réaction, gestes accélérés puis
 // freinés, léger dépassement corrigé, tremblement, doigt levé puis reposé, coups encaissés.
 // Usage : `npm run store:shorts` (ou `node scripts/store-shorts.mjs super-boss` pour une seule vidéo, après un build)
+// (`BITRATE=4600000` : fichier plus léger, l'envoi depuis Chrome étant limité à 10 Mo)
 // → store-assets/promo/courtes/<nom>.mp4. Demande Google Chrome (le Chromium de Playwright n'encode pas le MP4).
 import { preview } from 'vite';
 import { chromium } from '@playwright/test';
@@ -321,7 +322,7 @@ async function film(browser, name, scenes, world) {
   await play(true);
   await reach(scenes[0]);
   await caption(scenes[0].text);
-  const info = await page.evaluate(async ({ w, h }) => {
+  const info = await page.evaluate(async ({ w, h, bitrate }) => {
     const stream = await navigator.mediaDevices.getDisplayMedia({
       video: { width: { ideal: w }, height: { ideal: h }, frameRate: { ideal: 60 } },
       audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, suppressLocalAudioPlayback: true }, preferCurrentTab: true, selfBrowserSurface: 'include',
@@ -345,7 +346,7 @@ async function film(browser, name, scenes, world) {
     for (let n = 0; n < 90; n++) await new Promise((ok) => probe.requestVideoFrameCallback(ok));
     probe.srcObject = null;
     const type = ['video/mp4;codecs=avc1.64002A,mp4a.40.2', 'video/mp4;codecs=avc1.4D402A,mp4a.40.2', 'video/mp4'].find((t) => MediaRecorder.isTypeSupported(t));
-    const rec = new MediaRecorder(mix, { mimeType: type, videoBitsPerSecond: 12_000_000, audioBitsPerSecond: 192_000 });
+    const rec = new MediaRecorder(mix, { mimeType: type, videoBitsPerSecond: bitrate, audioBitsPerSecond: 192_000 });
     window.__rec = { rec, chunks: [] };
     rec.ondataavailable = (e) => window.__rec.chunks.push(e.data);
     const v = stream.getVideoTracks()[0].getSettings();
@@ -356,7 +357,7 @@ async function film(browser, name, scenes, world) {
     rec.pause();
     await new Promise((ok) => setTimeout(ok, 2000));
     return { type, page: [innerWidth, innerHeight, devicePixelRatio], w: v.width, h: v.height, fps: v.frameRate, audio: stream.getAudioTracks().length };
-  }, { w: SIZE.width * SCALE, h: SIZE.height * SCALE });
+  }, { w: SIZE.width * SCALE, h: SIZE.height * SCALE, bitrate: Number(process.env.BITRATE) || 12_000_000 });
 
   const frames = [];
   for (const [i, scene] of scenes.entries()) {
@@ -371,7 +372,13 @@ async function film(browser, name, scenes, world) {
     const t0 = Date.now();
     await page.waitForTimeout(3000);
     await caption(null);
-    await page.waitForTimeout(scene.seconds * 1000 - 3000);
+    const rest = scene.seconds * 1000 - 3000;
+    if (scene.killIn) {
+      // Le boss peut tomber un peu avant l'heure : on coupe après son explosion, sans laisser l'écran vide.
+      const fell = page.waitForFunction((l) => window.__game.state.run.level > l || window.__game.state.run.phase === 'levelClear', scene.level, { timeout: rest + 5000 })
+        .then(() => page.waitForTimeout(1500), () => {});
+      await Promise.race([fell, page.waitForTimeout(rest)]);
+    } else await page.waitForTimeout(rest);
     const perf = await page.evaluate(() => window.__game.perf());
     frames.push(Math.round((perf.frames * 1000) / (Date.now() - t0)));
   }

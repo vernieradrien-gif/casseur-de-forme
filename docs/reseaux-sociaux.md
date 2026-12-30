@@ -76,5 +76,6 @@ au prochain envoi, essayer un MP4 non fragmenté (piste possible, non prouvée) 
 Si Instagram répond « Une erreur s'est produite » à l'envoi, recharger le profil : le 30/12/2026, il attendait un choix sur les
 publicités (le propriétaire a choisi l'usage gratuit avec publicités). Vérifier que la vidéo n'est pas déjà passée avant de réessayer.
 
-`niveau-1-vs-150` a été refilmée le 30/12/2026 : l'ancienne prise restait figée de 0,15 à 2,9 s. `super-boss` saccade aussi
-(168 images pour 16 s) : la refilmer (`npm run build`, puis `node scripts/store-shorts.mjs super-boss`) et la contrôler avant l'envoi.
+`niveau-1-vs-150` a été refilmée le 30/12/2026 : l'ancienne prise restait figée de 0,15 à 2,9 s. `super-boss` a été
+refilmée le même jour (726 images pour 13,7 s au lieu de 171 pour 15,7 s ; 6,9 Mo) avec `npm run build`, puis
+`BITRATE=5000000 node scripts/store-shorts.mjs super-boss`. Contrôlée, **pas encore publiée** : accord du propriétaire à demander.
