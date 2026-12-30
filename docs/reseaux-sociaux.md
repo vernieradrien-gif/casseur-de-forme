@@ -68,6 +68,16 @@ d'abonnements en masse.
 |---|---|---|---|---|
 | 23/12/2026 | `un-doigt` | https://www.instagram.com/reel/DhSaUqvq407/ | https://www.tiktok.com/@avappsgames/video/7722444435031592194 | https://www.youtube.com/shorts/OcJ7NTY_jks |
 | 30/12/2026 | `niveau-1-vs-150` | https://www.instagram.com/reel/DhkryZYq3G-/ | https://www.tiktok.com/@avappsgames/video/7725067066394299670 | https://www.youtube.com/shorts/v_jAmAY9pZo |
+| 02/01/2027, 18 h | `super-boss` | tâche automatique (Instagram ne programme pas depuis le web) | programmée dans TikTok Studio | programmée : https://www.youtube.com/shorts/azIrTzOz0ZQ |
+
+### Relevé du 30/12/2026 (vers 17 h)
+
+| Vidéo | Instagram | TikTok | YouTube |
+|---|---|---|---|
+| `un-doigt` (23/12) | 137 vues | 165 | 1 |
+| `niveau-1-vs-150` (30/12) | 115 | 79 | 71 |
+
+Play Console, 28 derniers jours : 1 acquisition d'appareil. La fiche publique affiche « 10+ téléchargements » (tests compris, sans doute).
 
 À revérifier : le 23/12/2026, 15 minutes après l'envoi, YouTube classait `un-doigt` en vidéo ordinaire et non en Short
 (`/shorts/<id>` renvoie vers `/watch`), alors que le fichier est bien en 1080 × 1920 et dure 18 s. Si c'est toujours le cas
@@ -78,4 +88,4 @@ publicités (le propriétaire a choisi l'usage gratuit avec publicités). Vérif
 
 `niveau-1-vs-150` a été refilmée le 30/12/2026 : l'ancienne prise restait figée de 0,15 à 2,9 s. `super-boss` a été
 refilmée le même jour (726 images pour 13,7 s au lieu de 171 pour 15,7 s ; 6,9 Mo) avec `npm run build`, puis
-`BITRATE=5000000 node scripts/store-shorts.mjs super-boss`. Contrôlée, **pas encore publiée** : accord du propriétaire à demander.
+`BITRATE=5000000 node scripts/store-shorts.mjs super-boss`. Publication validée par le propriétaire pour le 02/01/2027.

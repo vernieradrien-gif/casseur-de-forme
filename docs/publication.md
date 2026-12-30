@@ -37,7 +37,7 @@ faire avant la publication**, qui doit le faire, et dans quel ordre. Les cases `
 - [x] **Fiche complète en 6 langues, envoyée en examen le 29/12/2026** : anglais refait (nom « Prisma Blast:
   Shape Shooter », textes, 7 captures promo, image, vidéo) ; allemand, espagnol (es-ES et es-419), italien et portugais (pt-BR)
   ajoutés. Éléments d'IA : « Ne pas signaler », comme le 22/12. Publication automatique une
-  fois l'examen passé (sous 7 jours en général) ; suivi dans *Vue d'ensemble de la publication*.
+  fois l'examen passé (sous 7 jours en général) ; suivi dans *Vue d'ensemble de la publication*. **Publiée** : constaté le 30/12/2026 (vidéo, français et allemand vus sur la fiche publique).
 - [ ] **Test fermé obligatoire ?** Si ton compte est un compte **personnel créé après le 13 novembre 2023**, Google
   demande un test fermé avec **au moins 12 testeurs pendant 14 jours d'affilée** avant d'ouvrir la production. La
   page d'aide de Google parle du test « de leur application » : compte sur ce test pour cette nouvelle appli aussi.
