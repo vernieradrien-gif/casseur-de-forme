@@ -2,6 +2,7 @@
 // YouTube Shorts. Un « doigt » simulé joue par le vrai contrôle tactile : temps de réaction, gestes accélérés puis
 // freinés, léger dépassement corrigé, tremblement, doigt levé puis reposé, coups encaissés.
 // Usage : `npm run store:shorts` (ou `node scripts/store-shorts.mjs super-boss` pour une seule vidéo, après un build)
+// (`SHORTS_LANG=en` : version anglaise, dans le sous-dossier `en`)
 // (`BITRATE=4600000` : fichier plus léger, l'envoi depuis Chrome étant limité à 10 Mo)
 // → store-assets/promo/courtes/<nom>.mp4. Demande Google Chrome (le Chromium de Playwright n'encode pas le MP4).
 import { preview } from 'vite';
@@ -11,22 +12,23 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const PORT = 4177;
 const BASE = `http://localhost:${PORT}/`;
 const SAVE_KEY = 'casseur-de-forme.save';
-const OUT = 'store-assets/promo/courtes';
+const EN = process.env.SHORTS_LANG === 'en';
+const OUT = EN ? 'store-assets/promo/courtes/en' : 'store-assets/promo/courtes';
 const SIZE = { width: 540, height: 960 };
 const SCALE = 2;
 
 /** `killIn` : le boss tombe au bout de tant de secondes ; `fresh` : partie de débutant ; `|` = retour à la ligne. */
 const VIDEOS = {
   'un-doigt': [
-    { level: 57, cannon: 'twin', phase: 'waves', seconds: 7, text: 'Ce jeu se joue|avec UN doigt' },
-    { level: 57, cannon: 'twin', phase: 'boss', seconds: 9, killIn: 7.2, text: 'Et là…|le boss arrive' },
+    { level: 57, cannon: 'twin', phase: 'waves', seconds: 7, text: 'Ce jeu se joue|avec UN doigt', en: 'You only need|ONE finger' },
+    { level: 57, cannon: 'twin', phase: 'boss', seconds: 9, killIn: 7.2, text: 'Et là…|le boss arrive', en: 'Then the boss|shows up' },
   ],
   'niveau-1-vs-150': [
-    { level: 1, cannon: 'classic', phase: 'waves', seconds: 6, fresh: true, text: 'Niveau 1' },
-    { level: 150, cannon: 'plasma', phase: 'boss', seconds: 11, killIn: 9, text: 'Niveau 150' },
+    { level: 1, cannon: 'classic', phase: 'waves', seconds: 6, fresh: true, text: 'Niveau 1', en: 'Level 1' },
+    { level: 150, cannon: 'plasma', phase: 'boss', seconds: 11, killIn: 9, text: 'Niveau 150', en: 'Level 150' },
   ],
   'super-boss': [
-    { level: 190, cannon: 'storm', phase: 'boss', seconds: 14, killIn: 12, text: 'Tu tiens combien|de temps ?' },
+    { level: 190, cannon: 'storm', phase: 'boss', seconds: 14, killIn: 12, text: 'Tu tiens combien|de temps ?', en: 'How long|can you last?' },
   ],
 };
 
@@ -197,7 +199,7 @@ const CSS = `
   #short-end p { margin: 0; font-size: 5.4vw; font-weight: 800; color: #bfefff; }`;
 
 async function film(browser, name, scenes, world) {
-  const context = await browser.newContext({ viewport: null, locale: 'fr' });
+  const context = await browser.newContext({ viewport: null, locale: EN ? 'en' : 'fr' });
   const page = await context.newPage();
   page.on('pageerror', (e) => console.error('page :', e.message));
   // Fenêtre ajustée pour que la page fasse exactement 540 × 960 (1080 × 1920 pixels réels).
@@ -208,7 +210,7 @@ async function film(browser, name, scenes, world) {
   await page.goto(`${BASE}?reset`);
   await page.waitForFunction(() => window.__game?.screen() === 'menu');
   // Sauvegarde avancée, relue au rechargement.
-  await page.evaluate((level) => {
+  await page.evaluate(({ level, lang }) => {
     const g = window.__game;
     const m = g.state.meta;
     m.bestLevel = 230;
@@ -224,10 +226,10 @@ async function film(browser, name, scenes, world) {
     g.state.run.startLevel = level;
     g.state.run.kills = 1; // sinon une partie au niveau 1 n’est pas reprise au chargement
     const s = g.settings();
-    s.language = 'fr';
+    s.language = lang;
     s.music = 0.75;
     s.sfx = 0.5;
-  }, scenes[0].level);
+  }, { level: scenes[0].level, lang: EN ? 'en' : 'fr' });
   const save = await (async () => {
     await page.goto(`${BASE}`);
     await page.waitForFunction(() => window.__game?.screen() === 'menu');
@@ -321,7 +323,7 @@ async function film(browser, name, scenes, world) {
   const play = (on) => page.evaluate((on) => (window.__player.on = on), on);
   await play(true);
   await reach(scenes[0]);
-  await caption(scenes[0].text);
+  await caption(EN ? scenes[0].en : scenes[0].text);
   const info = await page.evaluate(async ({ w, h, bitrate }) => {
     const stream = await navigator.mediaDevices.getDisplayMedia({
       video: { width: { ideal: w }, height: { ideal: h }, frameRate: { ideal: 60 } },
@@ -365,7 +367,7 @@ async function film(browser, name, scenes, world) {
       await page.evaluate(() => window.__rec.rec.pause());
       await reach(scene);
     }
-    await caption(scene.text);
+    await caption(EN ? scene.en : scene.text);
     await page.evaluate(() => window.__rec.rec.resume());
     if (scene.killIn) await page.evaluate((s) => Object.assign(window.__short, { killFrom: performance.now(), killAt: performance.now() + s * 1000 }), scene.killIn);
     await page.evaluate(() => window.__game.resetPerf());
@@ -386,13 +388,13 @@ async function film(browser, name, scenes, world) {
   const last = scenes[scenes.length - 1];
   const bossDown = !last.killIn || result.level > last.level || (await page.evaluate(() => window.__game.state.run.bosses.every((b) => b.hp <= 0)));
   if (result.lost || result.phase === 'gameOver' || result.phase === 'dying' || !bossDown) throw new Error(`${name} : prise ratée ${JSON.stringify({ ...result, bossDown })}`);
-  await page.evaluate((icon) => {
+  await page.evaluate(({ icon, tagline }) => {
     window.__player.on = false;
     const el = document.createElement('div');
     el.id = 'short-end';
-    el.innerHTML = `<div class="icon">${icon}</div><h1>PRISMA<span>BLAST</span></h1><p>Gratuit sur Google Play</p>`;
+    el.innerHTML = `<div class="icon">${icon}</div><h1>PRISMA<span>BLAST</span></h1><p>${tagline}</p>`;
     document.body.appendChild(el);
-  }, readFileSync('public/icon.svg', 'utf8'));
+  }, { icon: readFileSync('public/icon.svg', 'utf8'), tagline: EN ? 'Free on Google Play' : 'Gratuit sur Google Play' });
   await page.waitForTimeout(1800);
   const { b64, trace } = await page.evaluate(async () => {
     const { rec, chunks } = window.__rec;

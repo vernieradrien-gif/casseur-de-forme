@@ -48,6 +48,18 @@ conçu pour les enfants » (confirmé par le propriétaire le 23/12/2026, cohér
 rémunérée : non (son propre jeu). Utilisation de l'IA : non (aucune personne, aucun lieu réel, aucune scène réaliste).
 Saisir le titre avec une espace après le dernier mot-clé, sinon YouTube le complète et la suite part dans le titre.
 
+## Versions anglaises (international)
+
+Filmées et contrôlées le 30/12/2026, dans `store-assets/promo/courtes/en/` (mêmes noms, moins de 10 Mo) :
+`SHORTS_LANG=en BITRATE=4500000 node scripts/store-shorts.mjs <nom>`. À publier sur les mêmes comptes, après accord du
+propriétaire. YouTube : ajouter le lien Google Play dans la description.
+
+| Fichier | Texte Instagram, TikTok, description YouTube | Titre du Short |
+|---|---|---|
+| `en/un-doigt.mp4` | One finger is all you need 💥 Prisma Blast, free on Google Play. #mobilegame #androidgame #indiegame #arcade #shootemup | You only need ONE finger 💥 #shorts |
+| `en/niveau-1-vs-150.mp4` | Level 1… then level 150 😅 How far would you get? Prisma Blast, free on Google Play. #mobilegame #indiegame #arcade #gamedev #neon | Level 1 vs level 150 😅 #shorts |
+| `en/super-boss.mp4` | A super boss every 10 levels. How long can you last? 👀 Prisma Blast, free on Google Play. #mobilegame #androidgame #bossfight #arcade #indiegame | How long can you last against this super boss? #shorts |
+
 ## Rythme
 
 Trois publications par semaine, la même vidéo sur les deux réseaux, vers 18 h – 20 h (mardi, jeudi, samedi). Répondre aux
